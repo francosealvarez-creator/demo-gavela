@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gavela Negocios Inmobiliarios | Salto - Bs. As.</title>
+  <meta name="description" content="Juan Pablo Gavela - Corredor & Martillero Público. Venta, alquiler y tasaciones de casas, departamentos y terrenos en Salto, Buenos Aires." />
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Utility Bar (Traditional Real Estate Style) -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-info">
+        <div class="top-info-item">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>9 de Julio 55, Salto - Prov. Buenos Aires</span>
+        </div>
+        <div class="top-info-item">
+          <i class="fa-solid fa-phone"></i>
+          <span>(02474) 66-4586</span>
+        </div>
+        <div class="top-info-item">
+          <i class="fa-solid fa-clock"></i>
+          <span>Lun a Vie: 8:30 a 12:30 | 16:00 a 20:00 hs</span>
+        </div>
+      </div>
+      <div>
+        <span style="font-weight: 600; color: var(--brand-purple-light);">Juan Pablo Gavela</span> · Corredor & Martillero Público
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <a href="#" class="brand-logo">
+        <div class="logo-badge">N</div>
+        <div class="brand-name">
+          <span class="brand-title">GAVELA</span>
+          <span class="brand-sub">Negocios Inmobiliarios</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#" class="nav-item-link active">INICIO</a></li>
+          <li><a href="#propiedades" class="nav-item-link">VENTAS</a></li>
+          <li><a href="#propiedades" class="nav-item-link">ALQUILERES</a></li>
+          <li><a href="#propiedades" class="nav-item-link">LOTEOS</a></li>
+          <li><a href="#tasaciones" class="nav-item-link">TASACIONES</a></li>
+          <li><a href="#nosotros" class="nav-item-link">NOSOTROS</a></li>
+          <li><a href="#contacto" class="nav-item-link">CONTACTO</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="btn-contact" onclick="sendWhatsAppInquiry()">
+          <i class="fa-brands fa-whatsapp"></i> CONTACTAR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Traditional Hero Banner with Overlaid Search Bar -->
+  <section class="hero-banner">
+    <div class="container">
+      <h1 class="hero-banner-title">ENCONTRÁ TU PRÓXIMO HOGAR</h1>
+      <p class="hero-banner-sub">Gestión profesional de casas, departamentos y loteos en Salto y la región</p>
+
+      <!-- Traditional Inline Search Form -->
+      <div class="search-bar-box">
+        <div class="search-op-tabs">
+          <button class="search-op-btn active" onclick="setOpFilter('todos', this)">TODAS</button>
+          <button class="search-op-btn" onclick="setOpFilter('venta', this)">VENTA</button>
+          <button class="search-op-btn" onclick="setOpFilter('alquiler', this)">ALQUILER</button>
+          <button class="search-op-btn" onclick="setOpFilter('loteo', this)">LOTEOS</button>
+        </div>
+
+        <div class="search-form-grid">
+          <div class="form-field">
+            <label>Tipo de Inmueble</label>
+            <select id="searchTypeSelect" class="select-control" onchange="currentCategoryFilter=this.value; renderProperties();">
+              <option value="todos">Todos los inmuebles</option>
+              <option value="casa">Casas</option>
+              <option value="departamento">Departamentos</option>
+              <option value="terreno">Loteos / Terrenos</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Ubicación / Barrio</label>
+            <select id="searchLocSelect" class="select-control">
+              <option value="todas">Todas las zonas</option>
+              <option value="centrica">Zona Céntrica</option>
+              <option value="san_fernando">Loteo San Fernando</option>
+              <option value="universitario">Barrio Universitario</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Buscar por palabra o código</label>
+            <input type="text" id="searchInput" class="input-control" placeholder="Ej: Jardín, Balcón, 3 dormitorios..." oninput="currentSearchQuery=this.value; renderProperties();" />
+          </div>
+
+          <button class="btn-search-main" onclick="renderProperties()">
+            <i class="fa-solid fa-magnifying-glass"></i> BUSCAR
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Property Listings -->
+  <section id="propiedades" class="container">
+    <div class="section-title-wrap">
+      <h2>PROPIEDADES DESTACADAS</h2>
+      <div style="display: flex; gap: 0.5rem;">
+        <button class="pill-btn active" data-cat="todos" onclick="setCategoryFilter('todos', this)">Todas</button>
+        <button class="pill-btn" data-cat="casa" onclick="setCategoryFilter('casa', this)">Casas</button>
+        <button class="pill-btn" data-cat="departamento" onclick="setCategoryFilter('departamento', this)">Departamentos</button>
+        <button class="pill-btn" data-cat="terreno" onclick="setCategoryFilter('terreno', this)">Loteos</button>
+      </div>
+    </div>
+
+    <!-- Grid Container -->
+    <div id="propertiesGrid" class="property-list-grid">
+      <!-- Injected by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Traditional Services Block -->
+  <section class="services-strip">
+    <div class="container">
+      <div class="section-title-wrap" style="margin-top: 0;">
+        <h2>NUESTROS SERVICIOS INMOBILIARIOS</h2>
+      </div>
+
+      <div class="services-grid-traditional">
+        <div class="service-box-trad">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+          <h3>Tasaciones Profesionales</h3>
+          <p>Realizamos tasaciones objetivas y actualizadas de mercado para que vendas o alquiles al valor justo en Salto.</p>
+        </div>
+
+        <div class="service-box-trad">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+          <h3>Gestión Integral de Ventas</h3>
+          <p>Acompañamiento personalizado durante todo el proceso: marketing, visitas, reserva, boleto y escrituración.</p>
+        </div>
+
+        <div class="service-box-trad">
+          <div class="service-icon-box">
+            <i class="fa-solid fa-key"></i>
+          </div>
+          <h3>Alquileres & Administración</h3>
+          <p>Búsqueda y selección rigurosa de inquilinos con análisis de garantías, redacción de contratos y cobro puntual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appraisal Form Section (Tasaciones) -->
+  <section id="tasaciones" class="container">
+    <div class="appraisal-banner-box">
+      <div>
+        <h2>SOLICITÁ TU TASACIÓN INMEDIATA</h2>
+        <p>Completá los datos clave de tu propiedad y nos pondremos en contacto a la brevedad para realizar una valoración profesional.</p>
+        
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem;">
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-circle-check" style="color: var(--brand-purple-light);"></i> Atención directa por Juan Pablo Gavela</li>
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-circle-check" style="color: var(--brand-purple-light);"></i> Informe técnico de mercado sin compromiso</li>
+          <li style="display: flex; align-items: center; gap: 0.5rem;"><i class="fa-solid fa-circle-check" style="color: var(--brand-purple-light);"></i> Asesoramiento comercial en Salto - Bs. As.</li>
+        </ul>
+      </div>
+
+      <div class="appraisal-mini-form">
+        <h3 style="font-size: 1.25rem; margin-bottom: 1.25rem; text-align: center;">Calculadora Estimativa de Mercado</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="form-field">
+            <label>Tipo de Operación</label>
+            <select id="calcOp" class="select-control">
+              <option value="venta">Venta (USD)</option>
+              <option value="alquiler">Alquiler (ARS)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label>Tipo de Inmueble</label>
+            <select id="calcType" class="select-control">
+              <option value="casa">Casa</option>
+              <option value="departamento">Departamento</option>
+              <option value="terreno">Lote / Terreno</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <div style="display: flex; justify-content: space-between;">
+              <label>Superficie (m²)</label>
+              <span id="calcM2Val" style="font-weight: 700; color: var(--brand-purple);">120 m²</span>
+            </div>
+            <input type="range" id="calcM2" min="30" max="500" value="120" style="accent-color: var(--brand-purple);" />
+          </div>
+
+          <div style="padding: 1rem; background: var(--brand-purple-subtle); border-radius: 6px; text-align: center;">
+            <div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">Estimación orientativa</div>
+            <div id="calcResultVal" style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--brand-purple);">US$ 96.000 - US$ 123.000</div>
+          </div>
+
+          <button class="btn-search-main" style="width: 100%;" onclick="requestAppraisalWhatsApp()">
+            <i class="fa-brands fa-whatsapp"></i> CONSULTAR TASACIÓN
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Identity Section -->
+  <section id="nosotros" class="container" style="padding: 3rem 0 5rem;">
+    <div class="section-title-wrap">
+      <h2>SOBRE NOSOTROS</h2>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: center;">
+      <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: 8px; text-align: center;">
+        <div style="width: 100px; height: 100px; border-radius: 50%; background: var(--brand-purple); color: #FFF; font-size: 3rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem;">
+          JPG
+        </div>
+        <h3 style="font-size: 1.4rem;">Juan Pablo Gavela</h3>
+        <p style="color: var(--brand-purple); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem;">Corredor & Martillero Público</p>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Gestión profesional de ventas, alquileres y loteos en Salto - Buenos Aires.</p>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Experiencia, ética y compromiso en el mercado inmobiliario</h3>
+        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;">
+          En <strong>Gavela Negocios Inmobiliarios</strong> brindamos asesoramiento integral en la compra, venta y alquiler de bienes raíces. Nos especializamos en la comercialización de viviendas familiares, departamentos céntricos y nuevos desarrollos de lotes en la ciudad de Salto y zonas de influencia.
+        </p>
+        <p style="color: var(--text-muted); line-height: 1.7;">
+          Nuestro objetivo es acompañar a cada cliente con transparencia, atención personalizada y conocimiento técnico del mercado local.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Property Quick View Modal -->
+  <div id="propertyModal" class="modal-overlay" onclick="if(event.target===this) closeModal();">
+    <div class="modal-box-trad">
+      <button style="position: absolute; top: 1rem; right: 1rem; background: var(--bg-main); border: 1px solid var(--border-color); width: 36px; height: 36px; border-radius: 50%; cursor: pointer;" onclick="closeModal()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalBody" style="display: grid; grid-template-columns: 1fr 1fr;">
+        <!-- Injected by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Traditional Footer -->
+  <footer id="contacto" class="traditional-footer">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 3rem; margin-bottom: 3rem;">
+        <div class="footer-col-trad">
+          <div class="brand-logo" style="margin-bottom: 1.25rem;">
+            <div class="logo-badge" style="width: 40px; height: 40px; font-size: 1.3rem;">N</div>
+            <div class="brand-name">
+              <span class="brand-title" style="color: #FFF; font-size: 1.2rem;">GAVELA</span>
+              <span class="brand-sub" style="color: #94A3B8;">Negocios Inmobiliarios</span>
+            </div>
+          </div>
+          <p style="font-size: 0.9rem; line-height: 1.6;">
+            Juan Pablo Gavela · Corredor & Martillero Público.<br />
+            Gestión integral de bienes raíces en Salto - Buenos Aires.
+          </p>
+        </div>
+
+        <div class="footer-col-trad">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#propiedades">Ventas de Casas</a></li>
+            <li><a href="#propiedades">Alquileres Céntricos</a></li>
+            <li><a href="#propiedades">Loteos & Terrenos</a></li>
+            <li><a href="#tasaciones">Solicitar Tasación</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-trad">
+          <h4>Contacto Oficina</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> 9 de Julio 55, Salto (Bs. As.)</li>
+            <li><i class="fa-solid fa-phone"></i> (02474) 66-4586</li>
+            <li><i class="fa-brands fa-whatsapp"></i> +54 9 2474 664586</li>
+            <li><i class="fa-solid fa-envelope"></i> gavela_negociosinmobiliarios@hotmail.com</li>
+          </ul>
+        </div>
+
+        <div class="footer-col-trad">
+          <h4>Horarios de Atención</h4>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: #CBD5E1;">
+            Lunes a Viernes:<br />
+            08:30 a 12:30 hs | 16:00 a 20:00 hs<br /><br />
+            Sábados: Con cita previa
+          </p>
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid #334155; padding-top: 1.5rem; text-align: center; font-size: 0.85rem; color: #64748B;">
+        &copy; 2026 Gavela Negocios Inmobiliarios. Todos los derechos reservados. Salto, Provincia de Buenos Aires.
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
